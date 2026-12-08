@@ -64,12 +64,18 @@ app.get("/mensagens-async", async (req, res) => {
     }
 });
 
-app.get("/mensagens-erro", async (req, res) => {
-    try { res.json(await consultarMensagens(true)); }
-    catch (erro) {
-        console.error("Erro simulado:", erro.message);
-        res.status(500).json({ erro: "Falha simulada na consulta." });
-    }
+app.get("/mensagens-erro", (req, res) => {
+
+    consultarMensagens(true)
+        .then(dados => res.json(dados))
+        .catch(erro => {
+            console.error("Erro simulado:", erro.message);
+
+            res.status(500).json({
+                erro: "Falha simulada na consulta."
+            });
+        });
+
 });
 
 // — [SPRINT 01 - SERVIDOR: iniciado na porta 3000; mantido ao longo das aulas] —
